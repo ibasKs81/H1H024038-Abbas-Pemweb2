@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Dokumentasi API - Ukuran A4</title>
+  <style>
+    body {
+      background-color: #e0e0e0;
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+    }
+    /* Container Tampilan Kertas A4 */
+    .a4-page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm 20mm;
+      margin: 0 auto;
+      background: #ffffff;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+      box-sizing: border-box;
+    }
+  </style>
+</head>
+<body>
+
+<div class="a4-page">
+  <h2 style="text-align: center; color: #333333; margin-top: 0; margin-bottom: 20px;">Dokumentasi Endpoint API</h2>
+
+  <table border="1" cellpadding="6" cellspacing="0" style="border-collapse: collapse; width: 100%; font-size: 12px; border: 1px solid #cccccc;">
+    <thead>
+      <tr>
+        <th style="background-color: #0056b3; color: #ffffff; padding: 8px; border: 1px solid #004085; width: 10%; text-align: left;">Metode</th>
+        <th style="background-color: #0056b3; color: #ffffff; padding: 8px; border: 1px solid #004085; width: 22%; text-align: left;">URI</th>
+        <th style="background-color: #0056b3; color: #ffffff; padding: 8px; border: 1px solid #004085; width: 20%; text-align: left;">Parameter</th>
+        <th style="background-color: #0056b3; color: #ffffff; padding: 8px; border: 1px solid #004085; width: 13%; text-align: left;">Body</th>
+        <th style="background-color: #0056b3; color: #ffffff; padding: 8px; border: 1px solid #004085; width: 35%; text-align: left;">Contoh Respons (JSON)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Endpoint 1 -->
+      <tr>
+        <td style="background-color: #ffffff; border: 1px solid #cccccc; padding: 8px; vertical-align: top; font-weight: bold; color: #28a745;">GET</td>
+        <td style="background-color: #ffffff; border: 1px solid #cccccc; padding: 8px; vertical-align: top; font-family: 'Courier New', monospace;">/api/matakuliah</td>
+        <td style="background-color: #ffffff; border: 1px solid #cccccc; padding: 8px; vertical-align: top;"><i>Tidak ada</i></td>
+        <td style="background-color: #ffffff; border: 1px solid #cccccc; padding: 8px; vertical-align: top;"><i>None</i></td>
+        <td style="background-color: #ffffff; border: 1px solid #cccccc; padding: 8px; vertical-align: top;">
+          <div style="background-color: #f4f4f4; border: 1px solid #dddddd; padding: 6px; font-family: 'Courier New', monospace; font-size: 10px; white-space: pre-wrap;">{
+  "data": [
+    {
+      "Kode": "TK02401",
+      "nama": "IoT",
+      "SKS": 3
+    },
+    {
+      "Kode": "TK02404",
+      "nama": "Pemrograman Web II",
+      "SKS": 3
+    }
+  ]
+}</div>
+        </td>
+      </tr>
+
+      <!-- Endpoint 2 -->
+      <tr>
+        <td style="background-color: #f9f9f9; border: 1px solid #cccccc; padding: 8px; vertical-align: top; font-weight: bold; color: #28a745;">GET</td>
+        <td style="background-color: #f9f9f9; border: 1px solid #cccccc; padding: 8px; vertical-align: top; font-family: 'Courier New', monospace;">/api/program-studi/{id}/mahasiswa</td>
+        <td style="background-color: #f9f9f9; border: 1px solid #cccccc; padding: 8px; vertical-align: top;">
+          <b>Path:</b> <code>id</code> (int)<br><br>
+          <b>Query:</b><br>
+          <code>per_halaman</code> (int)<br>
+          <code>page</code> (int)<br>
+          <code>cari</code> (string)
+        </td>
+        <td style="background-color: #f9f9f9; border: 1px solid #cccccc; padding: 8px; vertical-align: top;"><i>None</i></td>
+        <td style="background-color: #f9f9f9; border: 1px solid #cccccc; padding: 8px; vertical-align: top;">
+          <div style="background-color: #ffffff; border: 1px solid #dddddd; padding: 6px; font-family: 'Courier New', monospace; font-size: 10px; white-space: pre-wrap;">{
+  "data": [
+    {
+      "id": 1,
+      "program_studi_id": 1,
+      "nim": "H1D022001",
+      "nama": "Ahmad",
+      "email": "ahmad@example.com",
+      "angkatan": 2022,
+      "ipk": 3.75,
+      "aktif": true
+    }
+  ],
+  "links": { ... },
+  "meta": { "total": 1 }
+}</div>
+        </td>
+      </tr>
+
+      <!-- Endpoint 3 -->
+      <tr>
+        <td style="background-color: #ffffff; border: 1px solid #cccccc; padding: 8px; vertical-align: top; font-weight: bold; color: #28a745;">GET</td>
+        <td style="background-color: #ffffff; border: 1px solid #cccccc; padding: 8px; vertical-align: top; font-family: 'Courier New', monospace;">/api/mahasiswa</td>
+        <td style="background-color: #ffffff; border: 1px solid #cccccc; padding: 8px; vertical-align: top;">
+          <b>Query:</b><br>
+          <code>fields</code> (string)<br>
+          <i>?fields=nim,nama,ipk</i><br><br>
+          <code>per_halaman</code> (int)
+        </td>
+        <td style="background-color: #ffffff; border: 1px solid #cccccc; padding: 8px; vertical-align: top;"><i>None</i></td>
+        <td style="background-color: #ffffff; border: 1px solid #cccccc; padding: 8px; vertical-align: top;">
+          <div style="background-color: #f4f4f4; border: 1px solid #dddddd; padding: 6px; font-family: 'Courier New', monospace; font-size: 10px; white-space: pre-wrap;">{
+  "data": [
+    {
+      "nim": "H1D022001",
+      "nama": "Ahmad",
+      "ipk": 3.75
+    }
+  ],
+  "links": { ... },
+  "meta": { "total": 1 }
+}</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+</body>
+</html>
