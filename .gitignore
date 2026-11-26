@@ -13,3 +13,6 @@ bin/
 .vscode/
 *.swp
 *.swo
+
+# Config
+opencode.json
